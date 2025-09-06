@@ -1,0 +1,4202 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Social Network Analysis</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="William Godfred Cantah (Ph.D)" />
+    <meta name="date" content="2025-07-21" />
+    <script src="libs/header-attrs-2.29/header-attrs.js"></script>
+    <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
+    <link href="libs/panelset-0.3.0/panelset.css" rel="stylesheet" />
+    <script src="libs/panelset-0.3.0/panelset.js"></script>
+    <script src="libs/kePrint-0.0.1/kePrint.js"></script>
+    <link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style22.css" type="text/css" />
+    <link rel="stylesheet" href="css/rutgers-fonts.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+
+
+
+
+
+class: title-slide, middle
+background-image: url(fig/TPAGE.png)
+background-position:center
+background-size: contain
+
+# **Social Network Analysis**
+### 
+### 
+
+.directorate[
+William Godfred Cantah (Ph.D) &lt;br&gt;
+Department of Data Science and Economic Policy &lt;br&gt;
+School of Economics, UCC
+]
+---
+
+layout: true
+background-image: url(fig/STPAGE.png)
+background-size: contain
+background-position: center
+---
+class: inverse center middle
+
+# &lt;p style="font-size:60px; font-weight:bold"&gt;Introduction to Social Network Analysis
+
+
+---
+layout: true
+background-image: url(fig/PAGE.png)
+background-size: contain
+background-position: center
+---
+
+# **Outline for the Week**
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- Understanding Social Network Analysis 
+
+--
+
+- Historical Evolution of Social Network Analysis
+
+--
+
+- Basic Concepts: Nodes, Edges, Ties, Dyads, Triads
+
+--
+
+- Graph Theory Basics: Directed vs Undirected, Weighted vs Unweighted Networks
+
+--
+
+- Overview of Network Science Applications in Economics, Marketing, Sociology &amp; Epidemiology
+
+--
+
+- Overview of Python, R, and Gephi tools
+
+
+
+---
+# Understanding Social Network Analysis
+&lt;div style="font-size: 26px;"&gt;
+
+--
+
+- .my-coral[SNA] is a collection of techniques, tools and methods to map and measure the relationships among people and organisations.
+
+
+--
+
+- It visualises and analyses connections between entities within a network, allowing researchers to identify who is connected to whom, how strongly, and with what consequences.
+
+--
+
+- It originated in sociology and anthropology but now spans management, economics, computer science, epidemiology, and beyond.
+
+--
+
+- SNA grew from early 20th‑century sociometry into today’s data‑intensive network science. 
+
+--
+
+- Modern SNA formalises social relations as graphs of nodes and edges whose topology explains diffusion of ideas, economic externalities, epidemics, marketing influence, and more. 
+
+
+---
+# Importance of SNA
+&lt;div style="font-size: 26px;"&gt;
+
+.panelset[.panel[.panel-name[ISNA-1]
+
+- **Strategic insight for organisations and policy**
+
+  - Mapping internal e‑mail or collaboration ties uncovers informal leaders, communication bottlenecks, and “overloaded” employees that classic org‑charts miss.
+  
+  - Governments and development banks use SNA to identify decision‑makers and design outreach that accelerates the passage of social‑policy reforms, saving time and resources.
+
+]
+.panel[.panel-name[ISNA-2]
+
+- **Sharper public‑health and epidemiological interventions**
+
+  - Network metrics applied to SARS‑CoV‑2 contact‑tracing data pinpoint “super‑spreaders” whose isolation cuts transmission more than blanket measures.
+  
+  - In complex healthcare teams, SNA shows which professions coordinate least, informing training and workflow redesign to boost patient outcomes.
+  
+  - Network‑based behaviour‑change programmes (e.g., smoking cessation, HIV prevention) outperform mass campaigns because they engage well‑connected peers who influence others.
+
+]
+.panel[.panel-name[ISNA-3]
+
+- **Economic performance and systemic‑risk management**
+
+  - Education and labour‑market studies exploit friendship and co‑worker graphs to identify peer effects that traditional econometrics cannot cleanly separate.
+  
+  - Interbank‐liquidity and multiplex financial‑network models quantify which banks are “too central to fail”, guiding macro‑prudential regulation.
+  
+  - Recent network‑science work links dense global trade and production webs to faster contagion of shocks—highlighting diversification and redundant pathways as stabilisers.​
+SpringerLink
+]
+
+.panel[.panel-name[ISNA-4]
+- **Innovation, marketing, and diffusion science**
+
+  - SNA pinpoints high‑centrality customers whose word‑of‑mouth (WOM) activity disproportionately drives (or damages) brand adoption online.​
+
+  - Diffusion‑of‑innovation models calibrated on real social graphs predict take‑off speed more accurately than well‑mixed population models, letting firms time product launches.​
+
+]
+.panel[.panel-name[ISNA-5]
+
+- **Operational coordination, supply chains, and disaster response**
+
+  - Supply‑chain researchers use SNA to locate structural “hubs” whose failure would cascade across multiple tiers, guiding risk‑mitigation investment.
+  
+  - During disasters, network visualisations help emergency managers see which agencies lack links and where information stalls, improving readiness.​
+]
+.panel[.panel-name[ISNA-6]
+
+- **Methodological leverage in the big‑data era**
+
+  - Because digital platforms record billions of interactions, SNA provides scalable algorithms (e.g., community detection, centrality) that turn raw relational data into actionable insights, complementing classic statistics rather than replacing them.
+
+]
+
+.panel[.panel-name[ISNA-7]
+
+- **Caveats and ethics**
+
+  - While powerful, SNA raises privacy concerns when relational data identify individuals, and network measures can shift quickly as ties form or dissolve; analysts must combine SNA with domain knowledge and robust causal inference to avoid misinterpretation.
+  
+  - In sum, the importance of SNA lies in its unique ability to illuminate how structure shapes outcomes—making everything from epidemic control to organisational redesign and financial stability more evidence‑based and effective.
+
+]
+]
+
+---
+# Why analysts use SNA
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- **.my-coral[Reveal hidden structure]** – Informal communication pathways often differ from formal charts.
+
+--
+
+- **.my-coral[Diagnose bottlenecks or brokers]**– Betweenness centrality pinpoints actors who control information flows.
+
+--
+
+
+- **.my-coral[Model diffusion &amp; contagion]**– SNA underlies studies of product adoption, virus spread, or rumor cascades.
+
+--
+
+- **.my-coral[Evaluate programs &amp; policies]**– Development agencies map collaboration networks to track stakeholder engagement.
+
+--
+
+---
+# Historical evolution of SNA
+
+&lt;table class="table table-condensed table-striped table-hover" style="font-size: 18px; margin-left: auto; margin-right: auto;"&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Era &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Milestone &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Why it matters &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; 1930s &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; &lt;b&gt;Jacob Moreno&lt;/b&gt; publishes Who Shall Survive? and coins the sociogram &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; First systematic visualisations of interpersonal choice networks; foundations of group therapy &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; 1950s‑60s &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; &lt;b&gt;Harvard, MIT &amp;amp; Manchester School&lt;/b&gt; anthropologists apply network thinking to kinship &amp;amp; organisations &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; Demonstrates that ties—not just attributes—shape behaviour &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; 1967‑69 &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; &lt;b&gt;Stanley Milgram&lt;/b&gt; “small‑world problem” → ≈ 6 steps of separation &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; Reveals short path lengths &amp;amp; seeds later small‑world model &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; 1973 &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; &lt;b&gt;Mark Granovetter&lt;/b&gt; “Strength of Weak Ties” &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; Shows information brokerage via weak links; basis for diffusion theory &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; 1990s &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; &lt;b&gt;Wasserman &amp;amp; Faust&lt;/b&gt; textbook codifies SNA statistics; Burt formalises structural holes &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; Provides rigorous measures (centrality, cohesion) &amp;amp; social‑capital theory &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; 1999 &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; &lt;b&gt;Barabási &amp;amp; Albert&lt;/b&gt; “Emergence of Scaling in Random Networks” &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; Discovers scale‑free, power‑law degree distributions—birth of *network science* &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; 2000s‑present &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; Explosive growth of digital trace data; open‑source packages (NetworkX, igraph); visual platforms (Gephi) &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px; line-height:1.2;"&gt; Democratise large‑scale SNA across disciplines &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+---
+# Basic concepts in SNA (1/3)
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- ***.my-coral[Node (vertex)]:*** represents the unit of analysis (i.e., person, firm, tweet, etc.).
+
+--
+
+- ***.my-coral[Edge(link/tie)]:*** a relation between two nodes (friendship, trade, citation).
+
+--
+
+- The link between nodes could be .my-coral[Directed] or .my-coral[Undirected]. 
+
+--
+
+- It could be .my-coral[Weighted] or .my-coral[Unweighted]
+
+--
+
+- ***.my-coral[Directed Network]*** -  type of network where the edges are represented as directed arrows, indicating the direction of the relationships between the nodes. 
+
+  - It is commonly used to represent networks of relations, such as who likes whom.
+
+---
+# Basic concepts in SNA (2/3)
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- ***.my-coral[Undirected Network]*** - is a type of network where the relationships between nodes are symmetric, without any specific directionality assigned to the edges connecting them.
+
+--
+
+- Weighted edges attach strength or frequency; signed edges add positive/negative valence.
+
+--
+
+- .my-coral[Dyad] referes to a pair of actors (or nodes) who may or may not share relation with one another, whilst .my-coral[triad] is a set of three actors.
+
+--
+
+- Analyzing dyads and triads helps understand micro-processes like tie formation within networks.
+
+
+---
+# Basic concepts in SNA (3/3)
+&lt;div style="font-size: 28px;"&gt;
+
+.pull-left[
+
+&lt;div class="figure"&gt;
+&lt;img src="img/sna1.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+]
+
+.pull-right[
+
+- Nodes/Vertices – Cocoa Farmers, an Aggregator warehouse, a Bank, and two competing Exporters.
+
+
+- Edges/Links/Ties – Directed arrows show who supplies or finances whom.
+
+
+- Dyad (box 1) – two cocoa farmers with a direct exchange of seedlings.
+
+
+- Triad (box 2) – Aggregator → Exporter → Bank loop illustrating trade-credit flow.
+]
+
+---
+# **Graph Theory**
+&lt;div style="font-size: 20px;"&gt;
+
+.panelset[.panel[.panel-name[GT-1]
+
+- Graph-theoretic thinking is the mathematical SNA. 
+
+
+- It formalises “who is linked to whom,” lets us measure structure (e.g., density, clustering), rank actors (centrality), and discover hidden patterns such as communities or structural holes. 
+
+&lt;table class="table table-condensed table-striped table-hover" style="font-size: 18px; margin-left: auto; margin-right: auto;"&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Concept &lt;/th&gt;
+   &lt;th style="text-align:center;"&gt; Symbol &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Explanation &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px 8px; line-height:1.3;"&gt; Graph &lt;/td&gt;
+   &lt;td style="text-align:center;padding:4px 8px; line-height:1.3;"&gt; `\(G = (V, E)\)` &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px 8px; line-height:1.3;"&gt; Set of &lt;b&gt;vertices&lt;/b&gt; `\(V\)` and &lt;b&gt;edges&lt;/b&gt; `\(E\)` &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px 8px; line-height:1.3;"&gt; Node / Vertex &lt;/td&gt;
+   &lt;td style="text-align:center;padding:4px 8px; line-height:1.3;"&gt; `\(v_i\)` &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px 8px; line-height:1.3;"&gt; Actor (firm, person, region) &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px 8px; line-height:1.3;"&gt; Edge / Tie / Link &lt;/td&gt;
+   &lt;td style="text-align:center;padding:4px 8px; line-height:1.3;"&gt; `\(e_{ij}\)` &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px 8px; line-height:1.3;"&gt; Relationship between `\(v_i\)` and `\(v_j\)` &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px 8px; line-height:1.3;"&gt; Dyad &lt;/td&gt;
+   &lt;td style="text-align:center;padding:4px 8px; line-height:1.3;"&gt; `\((v_i, v_j)\)` &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px 8px; line-height:1.3;"&gt; Two actors and possible ties between them &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;padding:4px 8px; line-height:1.3;"&gt; Triad &lt;/td&gt;
+   &lt;td style="text-align:center;padding:4px 8px; line-height:1.3;"&gt; `\((v_i, v_j, v_k)\)` &lt;/td&gt;
+   &lt;td style="text-align:left;padding:4px 8px; line-height:1.3;"&gt; Smallest unit capturing transitivity &amp;amp; balance &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+]
+.panel[.panel-name[Graph Classes]
+.pull-left[
+- Simple: at most one edge per dyad, no loops (friendship network).
+- Multigraph: parallel edges allowed (email volume).
+- Loops: `\(e_{ii}\)`; self‑citation or reflexive processes.
+- Two disjoint node sets `\(U, W\)` with edges only across sets (boards × directors).
+- Projection: `\(B\)`‑mode one‑mode matrix `\(P = B B^T\)` creates weighted co‑membership network.
+- Time‑stamped edge list `\((i,j,t)\)` enables evolving graphs.
+- Layers `\(L_1, L_2, …\)` encode different relation types (trade vs finance).
+
+]
+.pull-right[
+&lt;div class="figure"&gt;
+&lt;img src="img/sna2.png" alt=" " width="90%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+]
+]
+.panel[.panel-name[Connectedness]
+- A (simple, undirected) graph is connected if for every pair of vertices there exists at least one path linking them.
+
+-  In directed networks, strong connectivity requires a directed path in both directions between every pair of nodes, whereas weak connectivity only ignores edge directions to test reachability
+
+- Beyond simple connectivity, ***vertex-connectivity*** (or just connectivity) κ(G) is the minimum number of nodes whose removal disconnects the graph, and ***edge-connectivity λ(G)*** is the analogous measure for edges.
+
+-  A graph is k-connected if κ(G) ≥ k, meaning it remains connected after removal of up to k − 1 vertices
+
+- Connectedness determine ***information/resource flow*** (rapid diffusion of information) as well as network cohesion, overall connectedness is often taken as a proxy for the social cohesion of a group.
+
+
+
+]
+.panel[.panel-name[Density]
+
+- Network Density refers to the quantitative measure of the number of edges between nodes in a network. 
+
+- It is calculated by dividing the total number of edges in the network by the maximum number of possible edges.
+
+`$$Density=\frac{2E}{V(V-1)} \rightarrow \ undirected \ or \frac{E}{V(V-1)} \  \rightarrow directed$$`
+
+- It ranges from 0 (no ties) `\(\rightarrow\)` 1 (every possible tie)
+
+.pull-left[
+- **Low Density**
+  - Sparse connectivity  
+  - Risks fragmentation &amp; slower information flow.
+
+]
+.pull-right[
+- **High Density**
+  - Actors are richly interconnected and 
+  - Promotes cohesion, trust and rapid diffusion.
+
+]
+]
+.panel[.panel-name[C&amp;D]
+- ***.my-coral[Weighted density]***: Incorporates tie strengths by dividing the total weight of all edges by the maximum possible total weight.
+
+-  ***.my-coral[Local (ego-network) density]***: Measures cohesion within an individual actor’s immediate neighbourhood.
+
+- Density is one of the simplest global metrics of cohesion. It allows comparison of how tightly knit different groups are. 
+
+- High-density networks exhibit many redundant ties, which bolster stability but can restrict access to new contacts or ideas.
+**.my-coral[Connectedness]** focuses on reachability and path-based cohesion
+
+- **.my-coral[Density]** tells us how thickly actors are linked, while **.my-coral[connectedness]** tells us how far influence or information can travel.
+]
+
+.panel[.panel-name[AJACENCY-2]
+]
+]
+
+---
+# **Graph Theory - AJACENCY (1/3)**
+&lt;div style="font-size: 28px;"&gt;
+
+--
+
+- An ***.my-coral[adjacency matrix]*** is the fundamental data structure in social network analysis (SNA) for encoding who is connected to whom in a network.
+
+--
+
+- At its core, it is a square `\(n\times n\)` matrix `\(A\)`, where both rows and columns represent the same set of n actors (.my-coral[nodes]) and each entry `\(a_{ij}\)` records whether— and, in richer forms, how— actor `\(i\)` is connected to actor `\(j\)`. 
+
+--
+
+- In the simplest (binary) form `\(a_{ij}=1\)`, if there is a tie from `\(i\)` to `\(j\)` and `\(a_{ij}=0\)`
+
+--
+
+- Beyond merely storing network structure, they underpin the computation of key network metrics—degree, centralities, and path counts via matrix powers—and enable rigorous statistical and algebraic analyses of social systems
+
+--
+
+
+---
+# **Graph Theory - AJACENCY (2/3)**
+&lt;div style="font-size: 28px;"&gt;
+
+--
+
+- An adjacency matrix `\(A\)` for a network of `\(n\)` nodes is defined so that 
+$$ a_{ij} =  \begin{cases}  1, &amp; \text{if there is an edge (tie) from node } i \text{ to node } j, \\  0, &amp; \text{otherwise.} \end{cases}$$
+
+--
+
+- If the graph has valued edges, then we can simply use those values as the entries in the adjacency matrix. 
+
+  - When all values are positive zero is used to represent no tie
+  
+  - Special missing value codes are used to indicate no tie when the matrix include a negative value. 
+
+--
+
+- An undirected graph tend to have a symmetric matrix. See the figure on the side.
+ 
+
+---
+# **Graph Theory - AJACENCY (3/3)**
+&lt;div style="font-size: 28px;"&gt;
+
+.pull-left[
+
+&lt;div class="figure"&gt;
+&lt;img src="img/sna3.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+]
+
+.pull-right[
+
+&lt;div class="figure"&gt;
+&lt;img src="img/sna4.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+]
+
+---
+# **Graph Theory - DISTANCE (1/8)**
+&lt;div style="font-size: 25px;"&gt;
+
+--
+
+- A ***.my-coral[path]*** in a network is the sequence of edges leading from one node to another. 
+      
+--
+
+- The number of edges between two nodes on a given path is considered distance
+
+--
+
+-  The length of the shortest path between two nodes is commonly called the ***.my-coral[geodesic distance]***.
+
+--
+
+- The geodesic distance in social network analysis is the length of the shortest path linking two actors, measured by the minimum number of edges traversed between them.
+
+--
+
+- Mathematically, for an unweighted graph, `\(G=(V,E)\)`, it is defined as:
+
+`$$d(i,j)=min\{|P|: P \ is \ a \ path \ from \ i \ to \ j\}$$`
+        
+  - Where `\(|P|\)` denotes the number of edges in path `\(P\)`
+  
+
+---
+# **Graph Theory - DISTANCE (2/8)**
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/sna5.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+---
+# **Graph Theory - DISTANCE (3/8)**
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/sna5.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+---
+# **Graph Theory - DISTANCE (4/8)**
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/sna6.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+---
+# **Graph Theory - DISTANCE (5/8)**
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/sna7.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+---
+# **Graph Theory - DISTANCE (6/8)**
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/sna8.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+
+---
+# **Graph Theory - DISTANCE (7/8)**
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/sna9.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+
+
+---
+# **Graph Theory - DISTANCE (8/8)**
+&lt;div style="font-size: 23px;"&gt;
+
+.pull-left[
+- Average distance for directed graph:
+
+`$$\langle d\rangle \;=\; \frac{1}{2\,L_{\max}} \sum_{i\neq j} d_{ij},$$`
+where 
+`$$L_{\max} \;=\; \frac{N(N-1)}{2}$$`
+- `\(d_{ij}\)` = distance between elements `\(i\)` and `\(j\)`
+- `\(L_{\max}\)` = normalization factor (the number of distinct node‐pairs you’ll average over.)
+]
+
+.pull-right[
+- Average distance for undirected graph:
+`$$\langle d\rangle \;=\; \frac{1}{L_{\max}} \sum_{i\neq j} d_{ij},$$`
+]
+
+
+---
+# Summary of Key Issues in SNA
+
+&lt;table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;"&gt;
+&lt;caption&gt;&lt;b&gt;Tie Attributes&lt;b&gt;&lt;/b&gt;&lt;/b&gt;&lt;/caption&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Dimension &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Examples &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Implication &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Direction &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Calls (A → B), co-authorship (undirected) &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Asymmetry vs reciprocity &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Weight &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; E-mail count, trade volume &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Enables intensity-based metrics &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Sign &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Trust (+) vs conflict (−) &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Structural balance, status theory &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Multiplicity &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Family + business ties &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Layered influence channels &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+---
+# Summary of Key Issues in SNA
+
+&lt;table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;"&gt;
+&lt;caption&gt;&lt;b&gt;Common Metrics&lt;b&gt;&lt;/b&gt;&lt;/b&gt;&lt;/caption&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Category &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Metric &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Quick note &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Centrality &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Degree, Betweenness, Eigenvector, PageRank &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Betweenness pinpoints bridges/structural holes &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Cohesion &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Density, k-cores, modularity &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Identify communities, robustness &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Path structure &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Average path length, diameter &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Small-world property check &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+---
+# Summary of Key Issues in SNA
+
+&lt;table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;"&gt;
+&lt;caption&gt;&lt;b&gt;Key elements of an SNA study&lt;b&gt;&lt;/b&gt;&lt;/b&gt;&lt;/caption&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Element &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; What it is &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Typical questions &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Nodes (actors) &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Individuals, firms, countries, genes, etc. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Who are the participants? &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Ties (edges/links) &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Friendships, trades, citations, hyperlinks, etc. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; What kinds of relations exist? &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Dyads &amp;amp; triads &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Pairs and triples of nodes—the building blocks of larger patterns. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Are ties reciprocated? Does transitivity occur? &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Network metrics &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Degree, betweenness, closeness, eigenvector centralities; density; modularity. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Who is influential? How cohesive is the network? &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+---
+# Application of Network Science 
+&lt;div style="font-size: 20px;"&gt;
+.panelset[
+.panel[
+.panel-name[Overview]
+- Network science re-frames problems in ***.my-coral[economics]***, ***.my-coral[marketing]***, ***.my-coral[sociology]*** and ***.my-coral[epidemiology]*** by focusing on structure, who is linked to whom, and by using graph metrics to explain contagion of shocks, information and pathogens.
+
+- Recent advances such as multilayer models, fairness-aware community detection and reinforcement-learning vaccination policies have moved the disciplines from descriptive mapping to policy optimisation.
+
+- In *.my-coral[economics]*, network position predicts shock propagation and peer effects. 
+- In *.my-coral[marketing]*, it steers word-of-mouth diffusion and customer segmentation.
+- In *.my-coral[sociology]*, it explains social capital and inequality.
+- In *.my-coral[epidemiology]*, it guides strategies against superspreading and informs real-time surveillance.
+]
+.panel[.panel-name[Economics]
+- ***Propagation of macro shocks***
+  - Input–output tables form a weighted directed network of industries; Leontief multipliers understate impact because cascades follow the graph.
+  - COVID-era supply-chain disruptions showed that high-eigenvector-central sectors amplify global volatility. Speaker note: relate to Ghana’s cocoa value chain.
+- ***Systemic financial risk***
+  - Interbank lending, cross-shareholding, and asset overlaps form a multilayer network; “too-central-to-fail” banks elevate contagion.
+  - Stress tests now incorporate betweenness-weighted default cascades.
+- ***International trade &amp; economic complexity***
+  - Community detection reveals trade blocs; periphery countries face higher tariff shocks.
+  - Network centrality correlates with export sophistication and GDP growth.​
+]
+.panel[
+.panel-name[Marketing]
+- ***Word-of-mouth (WOM) diffusion***
+  - Central customers post more negative e-WOM yet spark larger cascades
+  - Weak-tie bridges accelerate cross-segment spread.
+- ***Segmentation via community detection***
+  - Louvain/Infomap clustering on review or hashtag graphs uncovers latent “tribes” for micro-targeting.
+  - Multilayer setups (social + purchase) out-perform demographic clusters.
+- ***Network centrality &amp; asset pricing***
+  - Firm-to-firm ownership/supply networks predict abnormal returns; high-eigenvector nodes command liquidity premium.
+]
+.panel[
+.panel-name[Sociology]
+- ***Social capital &amp; structural holes***
+  - Brokers spanning disconnected groups gain information advantages and higher promotions.
+- ***Strength of weak ties***
+  - Job seekers obtain novel information via acquaintances, not close friends—still replicated on LinkedIn data
+- ***Community structure &amp; inequality***
+  - Persistent modularity segments opportunity sets; network closure fosters trust but limits innovation.
+- ***Diffusion of norms***
+  - Norm cascades hinge on triadic closure and clustering; activism leverages high-closeness nodes for mobilisation.
+-  ***Research toolbox***
+  - Exponential Random-Graph Models (ERGMs) test formation hypotheses; stochastic actor-oriented models capture temporal churn.
+]
+.panel[
+.panel-name[Epidemiology]
+- ***Contact networks and Super-Spreaders***
+  - COVID-19 data show fat-tailed secondary-infection distribution; limiting maximum degree (“bubble” policies) flattens curves.
+
+- ***Targeted vaccination***
+  - Betweenness- or infectious-betweenness-guided vaccination requires &lt;20 % coverage to halt spread in empirical schools.
+
+- ***Peer-led health interventions***
+  - Facebook-based HIV programmes choose seed peer leaders via eigenvector centrality
+- ***Public-health insights***
+  - Focusing on structure—not averages—saves doses, quarantine days, and lives.
+]
+]
+
+---
+# Tool ecosystem
+&lt;div style="font-size: 30px;"&gt;
+--
+
+- With ***.my-coral[Python]*** we would be using the ***NetworkX*** library 
+
+--
+
+- With ***.my-coral[R]***  we would be using the ***igraph*** package
+
+
+&lt;table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;"&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Feature &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; NetworkX &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; igraph (R/Py) &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Gephi &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Language &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Python &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; R / Python &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; GUI &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Graph size &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; ∼10^6 edges &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; ∼10^7 edges &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; ∼10^7 edges (in-memory) &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Strength &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Algorithm prototyping &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Statistical modelling, ERGMs &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Visual exploration &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Weakness &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Visualization overhead &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Steeper syntax for beginners &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Limited scripting &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+---
+# Recommended reading 
+&lt;div style="font-size: 30px;"&gt;
+
+Wasserman, S. &amp; Faust, K. Social Network Analysis: Methods and Applications (1994)
+
+Barabási, A‑L. Network Science online open book.
+
+Jackson, M. Social and Economic Networks (Cambridge, 2008) for economic applications.
+
+Gephi user manual &amp; tutorials.
+
+Goldenberg, D. “Social Network Analysis with Python” (arXiv:2102.10014).
+
+
+---
+
+layout: true
+background-image: url(fig/STPAGE.png)
+background-size: contain
+background-position: center
+---
+class: inverse center middle
+
+# &lt;p style="font-size:60px; font-weight:bold"&gt;Network Data Collection &amp; Representation
+
+
+---
+layout: true
+background-image: url(fig/PAGE.png)
+background-size: contain
+background-position: center
+---
+# .cneter[Introduction (1/2)]
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- Social network data can be divided into:
+&lt;div style="font-size: 25px;"&gt;
+
+  - .my-coral[**Relational**] - who is connected to whom;
+  
+  - .my-coral[**Behavioural**] - time-stamped actions that generate ties, and 
+  
+  - .my-coral[**Attribute**] - descriptive properties of nodes or edges. 
+  
+--
+&lt;div style="font-size: 30px;"&gt;
+- Social Network data are usually gathered through 
+  &lt;div style="font-size: 25px;"&gt;
+  - Surveys
+  
+  - Digital trace harvesting and 
+  
+  - Administrative records
+  
+---
+# .cneter[Introduction (2/2)]
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- They are then stored in formats such as .my-coral[**edgelists,adjacency matrices, or incidence (affiliation) matrices**].
+
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+--
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+- Correctly associating node and edge attributes with these structures is essential, because most advanced SNA statistics (e.g., ERGM, QAP, assortativity) rely on them. 
+
+
+
+  
+---
+# .cneter[Types of Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- .my-coral[***Relationl Data***]
+
+  &lt;div style="font-size: 25px;"&gt; 
+  - This refers to information that represents associations between two or more items, rather than just a single data value. 
+  
+  - It could be binary or valued relations recording who is connected to whom—for example, a “follows” link on Twitter or the dollar value of Ghanaian coffee exports to Germany.
+  
+--
+&lt;div style="font-size: 30px;"&gt;
+
+- .my-coral[***Behavioural (Event or Trace) data***]
+
+  &lt;div style="font-size: 25px;"&gt; 
+  - Time-stamped actions such as tweets, phone calls, GitHub commits or Bluetooth pings; these are usually aggregated into edges or modelled as temporal networks.
+  
+  - Such data sets tends to describe interactions with customers, partners, and your applications and systems.
+---
+# .cneter[Types of Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- .my-coral[***Behavioural (Event or Trace) data***]
+
+  &lt;div style="font-size: 25px;"&gt; 
+  - This data can come from across your digital estate (website, app, IoT, server-side apps, infrastructure, CRM, and more) or physical estate (store, in-home), typically as rows of events.
+
+--
+&lt;div style="font-size: 30px;"&gt;
+
+- .my-coral[***Attribute data***]
+ &lt;div style="font-size: 25px;"&gt; 
+  
+  - Refers to data that reflects the attitudes, opinions, and behaviours of individuals or groups.
+  
+  - They are descriptors of nodes or ties (gender, department, sentiment, duration). Attributes allow tests of homophony, brokerage, assortativity and other hypotheses.
+
+---
+# .center[Sources of Social Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- .my-coral[**Surveys**]
+&lt;div style="font-size: 24px;"&gt;
+  - Surveys usually comes in handy when undertaking SNA. It is usually seen as the main primary data source of data for SNA. 
+  
+  - It usually involves the use of structured questionnaires that involves roster/name-generator items and yields complete sociomatrices (e.g., Newcomb’s fraternity friendship panels).
+  
+  - The key strength of this source of data is that the researcher has full control over the variables needed and can ask about multiple tie types. 
+  
+  - The key disadvantage is the fact that it is quite expensive when large networks are involved and usually it is faces the challenge of recall biase.
+
+  
+
+---
+# .center[Sources of Social Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- .my-coral[**Digital traces**]
+&lt;div style="font-size: 28px;"&gt;  
+  
+  - This involves the use of APIs of various social media and other digital platforms such as ***Facebook, X, GitHub, Server logs, Mobile Apps*** etc. 
+  
+  - Digital traces allows for the use of high volume data sets for network analysis. 
+  
+  - Researchers must adhere to the API terms of Service, sampling window provided and the bot activity. 
+  
+  
+  
+---
+# .center[Sources of Social Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- .my-coral[**Administrative records**]
+&lt;div style="font-size: 28px;"&gt;  
+  
+  - This involves the extraction of relational events already stored in documents: newspaper reports, citation indexes, UN trade ledgers, board-membership rosters.
+  
+  - Ideal for historical or large-scale systems.
+  
+  - It could also include call detail records(telecom), payroll, HR Databases, healthcare referrals. 
+  
+  - It allows for full coverage and you can get access to longitudinal data
+  
+  - It tends to have a lot of ethical &amp; legal constraints and also access hurdles. 
+  
+  
+---
+# .center[Sources of Social Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- .my-coral[**Others Sources**]
+&lt;div style="font-size: 28px;"&gt;   
+  
+- .my-coral[***Interviews***]
+&lt;div style="font-size: 25px;"&gt;   
+
+  - 	Face-to-face or telephone elicitation of the same roster questions (useful when literacy or response rate is an issue).
+
+&lt;div style="font-size: 28px;"&gt;   
+  
+- .my-coral[***Direct observation***]
+&lt;div style="font-size: 25px;"&gt;   
+
+  - Continuous or time-sampled recording of who interacts with whom (human groups, primates, classroom seating). Provides highly reliable behavioural ties..  
+  
+&lt;div style="font-size: 28px;"&gt;   
+  
+- .my-coral[***Experiments***]
+&lt;div style="font-size: 25px;"&gt;   
+
+  - Laboratory or field situations where interaction rules are controlled (e.g., exchange-network games, computer-mediated tasks). 
+  
+---
+#.center[Network Data Format]
+&lt;div style="font-size:30px;"&gt;   
+
+--
+
+- .my-coral[***Edgelist***]
+&lt;div style="font-size: 25px;"&gt;  
+
+  - A two- (or three-) column table: source, target (and optional weight). Flexible and tidy-compatible; converts easily to igraph.
+  
+--
+&lt;div style="font-size:30px;"&gt;   
+
+- .my-coral[***Adjacency matrix***]
+&lt;div style="font-size: 25px;"&gt;  
+
+  - A square `\(n\times n\)` matrix A where `\(A_{ij}\)` encodes the tie from `\(i\)` to `\(j\)`. 
+  - Preferred by most algorithms; can be binary, signed, weighted, directed, or multiplex (3-D arrays). 
+
+--
+&lt;div style="font-size:30px;"&gt;   
+
+- .my-coral[***Incidence (affiliation) matrix***]
+&lt;div style="font-size: 25px;"&gt;  
+  - A rectangular matrix linking two node sets (e.g., `\(people × projects\)`). Frequently used for bipartite data and projected 1-mode networks. 
+
+  
+---
+# .center[Sample Questionnaire for Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/doc1.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+
+---
+# .center[Sample Questionnaire for Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/doc2.png" alt=" " width="90%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+---
+# .center[Sample Questionnaire for Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/doc3.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+---
+# .center[Sample Questionnaire for Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/doc4.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+
+---
+# .center[Sample Questionnaire for Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/doc5.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+
+---
+# .center[Sample Questionnaire for Network Data]
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div class="figure"&gt;
+&lt;img src="img/doc6.png" alt=" " width="80%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+
+
+---
+# .center[Working with Sample Data]
+&lt;div style="font-size: 25px;"&gt;
+.pull-left[
+- Importing the required libraries and data
+
+``` r
+library(readxl) #Reading Excel files
+library(dplyr) #Data organization 
+library(tidyr) #Data organization 
+library(igraph) #Network analysis
+library(ggraph) #Network visualization
+# ── 2.  Import data ─────────────────────────────────────────────────────────
+file_path &lt;- "sampledata.xlsx"   # adjust path if needed
+raw &lt;- read_excel(file_path)
+```
+]
+
+.pull-right[
+- Building Connections List (Edge List)
+- The objective is to create a "who nominated whom" list 
+- Process
+  - Gathers all friend nominations from all students
+  - Creates pairs like:
+&lt;div class="figure"&gt;
+&lt;img src="img/nomination_table.png" alt=" " width="100%" /&gt;
+&lt;p class="caption"&gt; &lt;/p&gt;
+&lt;/div&gt;
+- Removes duplicate nominations (if same person was nominated multiple times by same nominator)
+]
+
+---
+# .center[Working with Sample Data]
+&lt;div style="font-size: 25px;"&gt;
+
+.pull-left[
+
+``` r
+# ── 3.  Build an UNWEIGHTED edge list ───────────────────────────────────────
+edges &lt;- raw %&gt;% 
+  pivot_longer(
+    cols            = starts_with("Friend"),
+    names_to        = c("slot", ".value"),
+    names_sep       = "_",
+    values_drop_na  = TRUE          # drop empty friend slots
+  ) %&gt;% 
+  transmute(
+    from = RespondentID,            # first two columns MUST be IDs
+    to   = ID
+  )
+
+edges &lt;- distinct(edges)
+```
+]
+
+.pull-right[
+&lt;div style="font-size: 19px;"&gt;
+### Building Student Directory (Node List)
+- Creates a master list of all students with their attributes:
+  - ID, Name, Age Group, Gender, Program, etc.
+  - Includes all 30 original students
+
+
+``` r
+# ── 4.  Build node table ────────────────────────────────────────────────────
+nodes &lt;- raw %&gt;%
+  transmute(
+    id   = RespondentID,
+    name = RespondentName,
+    Level, AgeGroup, Sex, Region, Ethnicity, Programme,
+    Accommodation, FundingSource, OwnLaptop, DailyInternet,
+    NetworkAwareness
+  )
+```
+]
+
+
+---
+# .center[Working with Sample Data]
+&lt;div style="font-size: 30px;"&gt;
+
+### Safety Check
+- Checks if any nominated friends are missing from the original 30-student list
+- If found, adds them as .my-coral["Unknown_XX"] to prevent errors
+
+``` r
+# ── 5.  Ensure every ID in edges appears in the node list (safety) ──────────
+missing &lt;- setdiff(unique(c(edges$from, edges$to)), nodes$id)
+if (length(missing))
+  nodes &lt;- bind_rows(nodes,
+                     tibble(id   = missing,
+                            name = paste0("Unknown_", missing)))
+```
+
+
+---
+# .center[Building the Friendship Network]
+&lt;div style="font-size: 25px;"&gt;
+
+.pull-left[
+- Combines the connection list and student directory into a network object
+  - Key properties:
+    - Directed: Arrows point from nominator to nominee
+    - Unweighted: All friendships count equally (1 = exists, 0 = doesn't)
+
+``` r
+# ── 6.  Create the igraph object – NO weights passed ───────────────────────
+g &lt;- graph_from_data_frame(edges, directed = TRUE, vertices = nodes)
+```
+]
+
+.pull-right[
+- The friendship matrix creates a `\(30 \times 30\)` grid where:
+  - Rows represents nominators 
+  - columns represents nominees 
+  - cell value =1 (if nominated) or 0 (if not)
+  
+
+``` r
+# ── 7.  Unweighted adjacency matrix (binary) ───────────────────────────────
+A &lt;- as_adjacency_matrix(g, sparse = FALSE)   # 1 = tie exists, 0 = none
+rownames(A) &lt;- colnames(A) &lt;- V(g)$name       # label with student names
+```
+]
+---
+&lt;div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:600px; overflow-x: scroll; width:100%; "&gt;&lt;table class="table table-condensed table-bordered"&gt;
+&lt;caption&gt;Un-weighted Adjacency Matrix (Friendship Network)&lt;/caption&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;"&gt;   &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; John Addo &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Yaw Agyei &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Daniel Baah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Peter Appiah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Abena Nkrumah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Adjoa Arthur &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Sarah Nkrumah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Peter Ampofo &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Stephen Yeboah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Patricia Addo &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Abena Ayisi &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Kwame Gyamfi &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Nana Ankrah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Yaa Agyei &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Michael Ankrah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Gifty Ampofo &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Kofi Adjei &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Philip Osei &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Grace Agyei &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Nana Asante &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Kwesi Adjei &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Patricia Baah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Stephen Ampofo &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Abena Baah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Gifty Arthur &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Akosua Nkrumah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Kwame Nkansah &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Adjoa Sarfo &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Abena Tetteh &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; Dorothy Arthur &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; John Addo &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Yaw Agyei &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Daniel Baah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Peter Appiah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Abena Nkrumah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Adjoa Arthur &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Sarah Nkrumah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Peter Ampofo &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Stephen Yeboah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Patricia Addo &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Abena Ayisi &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Kwame Gyamfi &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Nana Ankrah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Yaa Agyei &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Michael Ankrah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Gifty Ampofo &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Kofi Adjei &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Philip Osei &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Grace Agyei &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Nana Asante &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Kwesi Adjei &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Patricia Baah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Stephen Ampofo &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Abena Baah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Gifty Arthur &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Akosua Nkrumah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Kwame Nkansah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Adjoa Sarfo &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Abena Tetteh &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Dorothy Arthur &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+---
+# .center[Visualising Network]
+
+
+``` r
+set.seed(42)
+graph&lt;-ggraph(g, layout = "fr") +
+  geom_edge_fan(colour = "grey60", alpha = .4) +
+  geom_node_point(size = 3, colour = "steelblue") +
+  geom_node_text(aes(label = name), repel = TRUE, size = 3) +
+  theme_void() +
+  ggtitle("UCC Friendship Network – unweighted, 30 students")
+```
+
+
+---
+# .center[Visualising Network]
+.pull-left[
+&lt;img src="SNAR_files/figure-html/graph-slide-1.png" width="100%" height="75%" style="display: block; margin: auto;" /&gt;
+- At a glance, the graph shows how 30 University-of-Cape-Coast students have nominated one another as “close friends".
+
+- Each blue dot is a student (a node) and each grey line is a nomination. 
+
+]
+
+.pull-right[
+
+- Most students belong to one large component in the middle. In a friendship network this means information or gossip can, in principle, reach everyone through a chain of introductions.
+
+
+- Yaa Agyei (top) and Stephen Yeboah (bottom) have no incoming nominations; they sit on their own with only outgoing or zero ties. Isolates often have low influence and are easy to overlook in interventions.
+]
+
+
+---
+# .center[Centrality Measures]
+&lt;div style="font-size: 25px;"&gt;
+
+### What is centrality?
+
+--
+
+- Centrality measures address the question:
+&gt;&gt; "Who is the most important or central person in this network?"
+
+--
+
+- There are many answers to this question, depending on what we mean by importance.
+
+--
+
+- According to Scott Adams, the power a person holds in the organization is inversely proportional to the number of keys on his keyring.
+&lt;div style="font-size: 18px;"&gt;
+
+  - A janitor has keys to every office, and no power.
+  
+  - The CEO does not need a key: people always open the door for him.
+
+--
+&lt;div style="font-size: 25px;"&gt;
+
+- There are a vast number of different centrality measures that have been proposed over the years.
+
+
+---
+# .center[Centrality Measures]
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- According to Freeman in 1979, and evidently still true today:
+"There is certainly no unanimity on exactly what centrality is or on its conceptual foundations, and there is little agreement on the proper procedure for its measurement." 
+
+
+&lt;div style="font-size: 20px;"&gt;
+
+- Common measures of Centrality:
+
+  - Degree Centrality 
+  
+  - Closeness Centrality 
+  
+  - Betweenness Centrality
+  
+  - Eigenvector Centrality
+  
+  - PageRank Centrality
+
+---
+&lt;table class="table table-striped table-condensed"&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Measure &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Think of it as &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; What a high score tells you &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Degree &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; How many direct friends you have. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; The person is popular or very active, lots of people talk to them directly. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Closeness &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; How quickly you can reach everybody else if you start passing a message. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; The person sits “in the middle of things” and can spread news fast. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Betweenness &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; How often you are the go-between when two others need to connect. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; The person is a broker or gate-keeper; many conversations flow through them. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Eigenvector &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; “Show me someone who is connected to other well-connected people.” &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; The person is influential because their friends are influential too, quality over sheer quantity. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; PageRank &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; A web-search twist on eigenvector: links from important people count extra, and dead-ends get ignored. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; The person is a trusted, well-endorsed source whom random visitors are likely to bump into. &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+---
+# .center[Degree Centrality]
+&lt;div style="font-size: 26px;"&gt;
+
+--
+
+* This measures the number of connections each node has in a network. 
+
+--
+
+* It simply counts how many direct connections a node has to other nodes. 
+
+--
+
+* In a social network context, it can indicate how popular, influential, or active a person is based on the number of connections they have. 
+
+--
+
+* Where directed network is involved, one can generate in-degree and out-degree centralities which will provide more credence to the level of influence within a network. 
+
+--
+
+ `$$DC(v_i) = \frac{1}{N-1} \sum_{j=1}^N \alpha_{i,j}$$`
+
+- Where `\(N\)` is the number of nodes and `\(\alpha_{i,j}\)` represents the adjacency matrix from `\(i\)` to `\(j\)`
+
+
+---
+# .center[Closeness Centrality]
+&lt;div style="font-size: 30px;"&gt;
+
+
+* The **farness / peripherality** of a node `\((v)\)` is defined as the sum of its distances to all other nodes.  
+* **Closeness** is defined as the inverse of the farness  
+
+ `$$\operatorname{closeness}(v) \;=\;\frac{1}{\displaystyle \sum_{i \neq v} d_{vi}}$$`
+
+  * For comparison purposes, we can **standardise** closeness by multiplying by the maximum possible value `\(\frac{1}{(n-1)}\)`.  
+
+
+---
+# .center[Closeness Centrality for Undirected Graph]
+&lt;div style="font-size: 30px;"&gt;
+
+  * If there is *no* (directed) path between vertex `\((v)\)` and `\((i)\)`, then the total number of vertices `\((n)\)` is used in the denominator instead of the path length.
+  
+* The more central a node is, the lower its total distance to **all** other nodes.  
+
+* Closeness can be regarded as a measure of **how long it will take to spread information** from `\((v)\)` to everyone else sequentially.
+
+
+---
+# .center[Betweenness centrality]
+&lt;div style="font-size: 27px;"&gt;
+
+* **Betweenness centrality** quantifies the number of times a node acts as a *bridge* along the shortest path between two other nodes.  
+
+
+--
+
+* Betweenness centrality is a measure of the number of times a given node lies on one of the paths between all pairs of nodes in the network. 
+
+--
+
+* It was introduced as a measure for quantifying the control that one actor can exert over communication between others in a social network, originally formulated by **Linton Freeman**.  
+
+--
+
+* In this conception, vertices that have a high probability of occurring on a randomly chosen shortest path between two randomly chosen vertices will have a **high betweenness**.
+
+--
+
+* The **betweenness** of a vertex `\((v)\)` in a graph `\((G := (V,E))\)` with `\((|V|)\)` vertices is computed as follows:
+
+---
+# .center[Betweenness centrality]
+&lt;div style="font-size: 28px;"&gt;
+
+* For each pair of vertices `\(((s,t))\)`, compute the shortest paths between them.  
+* For each pair of vertices `\(((s,t))\)`, determine the **fraction** of shortest paths that pass through the vertex in question (here, vertex `\((v)\)`.  
+* Sum this fraction over **all** pairs of vertices `\(((s,t))\)`.
+
+*More compactly the betweenness can be written as:*
+
+`$$\operatorname{Betweenness}(v) \;=\; \sum_{\substack{s \neq v \neq t \\ s \neq t \in V}} \frac{\sigma_{st}(v)}{\sigma_{st}}$$`
+
+* where `\((\sigma_{st})\)` is the total number of shortest paths from node `\((s)\)` to node `\((t)\)`, and `\(\sigma_{st}(v)\)` is the number of those paths that pass through `\((v)\)`.
+
+
+---
+# Eigenvector centrality   
+&lt;div style="font-size: 28px;"&gt;
+
+* Let `\(\mathbf{x}\)` be an eigenvector associated with the largest eigenvalue `\(\lambda\)` of the non-negative adjacency matrix `\(A\)` of the undirected graph `\(G = (V,E)\)`.  
+* The **eigenvector centrality** of node `\(i\)` equals the `\(i\)`-th entry `\(x_i\)` of the leading eigenvector of the (column) stochastic matrix  
+  `\(N := AD^{-1}\)`  (whose dominant eigenvalue is `\(1\)`):
+
+  `$$N\mathbf{x} = \mathbf{x}$$`
+
+* Consider a particular node `\(i\)` with its neighbouring nodes `\(N(i)\)`:
+
+  `$$x_i \;=\; \sum_{j \in N(i)} x_j \;=\; \sum_{j} A_{ij} x_j$$`
+
+
+
+---
+# PageRank centrality 
+
+* Google’s PageRank is a **variant of eigenvector centrality** designed for *directed* networks.  
+
+* **Basic PageRank algorithm**
+
+  * Whenever a node `\(i\)` has **no outgoing link**, we add a self-loop so that  
+    `\(k_i^{\text{in}} = k_i^{\text{out}} = 1\)`.  
+    Hence `\(A_{ii}=1\)` for such nodes in the adjacency matrix.
+  * Let `\(D\)` be the diagonal matrix of out-degrees, where each element `\(D_{ii}=k_i\)`.
+  * Define a &lt;span style="color:red"&gt;column stochastic&lt;/span&gt; matrix  
+
+    `$$\boxed{N = AD^{-1}}$$`
+
+* The **PageRank centrality** of node \(i\) is the \(i\)-th entry \(x_i\) of the dominant eigenvector of \(N\) (whose leading eigenvalue is \(1\)):
+
+  `$$x = N x$$`
+
+
+
+---
+# Measuring Centrality
+
+``` r
+# ── 8.  Centrality measures (unweighted) ────────────────────────────────────
+centrality &lt;- tibble(
+  id        = V(g)$id,
+  name      = V(g)$name,
+  deg_in    = degree(g, mode = "in"),
+  deg_out   = degree(g, mode = "out"),
+  deg_total = degree(g, mode = "all"),
+  betw      = betweenness(g, directed = TRUE),          # unweighted
+  closeness = closeness(g, mode = "out"),               # unweighted
+  eig       = eigen_centrality(g, directed = TRUE)$vector,
+  pagerank  = page_rank(g, directed = TRUE)$vector,
+  hub       = hub_score(g)$vector,
+  authority = authority_score(g)$vector
+)
+
+# ── 9.  Inspect top actors by total degree ----------------------------------
+centrality %&gt;% arrange(desc(deg_total)) %&gt;% head()
+```
+
+---
+&lt;div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:500px; overflow-x: scroll; width:100%; "&gt;&lt;table class="table table-condensed table-bordered"&gt;
+&lt;caption&gt;Centrality Measures&lt;/caption&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;"&gt; name &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; deg_in &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; deg_out &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; deg_total &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; betw &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; closeness &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; eig &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; pagerank &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; hub &lt;/th&gt;
+   &lt;th style="text-align:right;position: sticky; top:0; background-color: #FFFFFF;"&gt; authority &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Philip Osei &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 5 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 8 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 228.23333 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0158730 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.6277994 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0418519 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.2010898 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0830787 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Peter Appiah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 4 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 7 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 78.36667 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0095238 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.7170745 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0601667 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.6275153 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.4288959 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Kofi Adjei &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 5 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 7 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 88.03333 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0108696 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1.0000000 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0521099 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.4447308 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1.0000000 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Kwame Nkansah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 5 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 7 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 111.33333 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0136986 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.3898570 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0246200 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1.0000000 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0752205 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; John Addo &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 6 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 6 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.00000 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; NaN &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.9641282 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.1205959 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0000000 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.4465637 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Daniel Baah &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 4 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 6 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 234.90000 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0136986 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.9283623 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0504643 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.0354310 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.7648173 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+---
+# Network Measures II – Network Density
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+-  Network density is the proportion of all possible ties in a network that are actually present.  
+
+--
+
+- It quantifies how tightly connected the network is. A density of `\(1\)` means every possible edge exists (a complete graph), while a density of `\(0\)` means no edges at all.
+
+--
+
+-  For an undirected network with `\(n\)` nodes and `\(m\)` edges, density `\(D = \dfrac{m}{\binom{n}{2}} = \dfrac{2m}{n(n-1)}\)`
+
+--
+
+- In a directed network (no self-loops), `\(D = \dfrac{m}{n(n-1)}\)` since each ordered pair of nodes is a possible directed edge.
+
+- Thus density compares the number of edges `\(m\)` to the maximum possible edges.
+
+---
+# Network Measures II – Network Density
+&lt;div style="font-size: 25px;"&gt;
+
+--
+
+-  Density indicates how close the network is to complete connectivity. 
+
+- Higher density (closer to 1) means a more interconnected network, potentially enabling faster information spread or redundancy in connections. 
+
+
+--
+
+-  Lower density suggests a sparse network where connections are few, which might fragment into subgroups. 
+
+- When comparing networks of the same size, density highlights differences in cohesion – e.g. an organization with higher communication density might be more integrated than one with low density
+--
+
+``` r
+edge_density(g)
+```
+
+```
+## [1] 0.07586207
+```
+
+---
+# Network Measures II – Reciprocity
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- Reciprocity is a measure for directed networks that captures the tendency of node pairs to form mutual two-way connections
+
+-  In other words, it is the fraction of directed edges that are bidirectional. Formally, a simple definition is:
+
+`$$r=\frac{L^ \leftrightarrow}{L^*}$$`
+
+--
+
+- where `\(L\)` is the total number of directed edges, and `\(L^{\leftrightarrow}\)` is the number of reciprocated pairs of nodes (mutual ties)
+
+--
+
+-  This `\(r\)` ranges from 0 (no reciprocated ties) to 1 (every directed edge is part of a two-way mutual link).
+
+
+---
+# Network Measures II – Reciprocity
+&lt;div style="font-size: 20px;"&gt;
+
+--
+
+- A higher reciprocity (closer to 1) means that if A connects to B, B is very likely to connect back to A – indicative of mutual relationships. 
+
+--
+
+-  Lower reciprocity (near 0) means most connections are one-way (as in hierarchical or one-directional relations). 
+
+- In many social networks, moderate reciprocity is observed (e.g. `\(r \approx 0.2\)`–0.3 is common)– not all friendships or interactions are reciprocated, but significantly more than would occur by random chance.
+
+--
+
+-  By definition, undirected networks have `\(r = 1\)` because every tie implies mutual linkage.
+
+--
+
+- Patterns of reciprocity can reveal network dynamics: for instance, low reciprocity might indicate dominance or hierarchy, whereas high reciprocity suggests equality or strong pairwise bonds.
+
+``` r
+reciprocity(g)
+```
+
+```
+## [1] 0.03030303
+```
+
+---
+# Network Measures II – Clustering Coefficient
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- The clustering coefficient is a metric that measures the degree to which nodes in a network tend to cluster together, forming tightly-knit groups.
+
+--
+
+- It quantifies the likelihood that two nodes, both connected to a common node, are also directly connected to each other.
+
+--
+
+- There are two common versions:
+
+--
+- This measures the clustering around a specific node.
+- Local clustering coefficient `\(C_i\)` for a node `\(i\)`: The fraction of pairs of neighbor nodes of `\(i\)` that are connected to each other. If node `\(i\)` has `\(k_i\)` neighbors, then there are `\(\binom{k_i}{2}\)` possible edges among those neighbors; `\(C_i = \frac{\text{number of edges among neighbors of }i}{\binom{k_i}{2}}\)`. This measures how clustered `\(i\)`’s immediate friend group is.
+
+
+---
+# Network Measures II – Clustering Coefficient
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- Global clustering coefficient (transitivity) `\(C\)`: The fraction of all triads in the network that are closed. Equivalently, `\(C = \frac{\text{3 × (number of triangles in network)}}{\text{number of connected triples of nodes}}\)`. 
+
+&lt;br&gt;
+
+--
+
+&lt;br&gt;
+
+- A “connected triple” means any three nodes where at least two ties exist (an open triad), and a “triangle” means all three possible ties exist (closed triad). The factor 3 accounts for each triangle creating three connected triples.
+
+---
+# Network Measures II – Clustering Coefficient
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+-  Clustering coefficients indicate the tendency to cluster or form tightly knit groups. A high local `\(C_i\)` (close to 1) means node `\(i\)`’s friends are all friends with each other (forming a clique around `\(i\)`), whereas `\(C_i = 0\)` means none of `\(i\)`’s neighbours are directly connected (i’s friends are strangers to each other).
+
+&lt;br&gt;
+--
+
+&lt;br&gt;
+
+- High global `\(C\)` (significantly above what a random network would produce) is a hallmark of “small-world” networks,reflecting community structure – many triangles indicate cohesive subgroups. In social networks, `\(C\)` is often much larger than in random graphs, meaning “friends-of-friends” are likely to know each other.
+
+---
+# Network Measures II – Clustering Coefficient
+&lt;div style="font-size: 30px;"&gt;
+
+.pull-left[
+
+``` r
+transitivity(g, type="global")
+```
+
+```
+## [1] 0.1492537
+```
+]
+
+.pull-right[
+
+``` r
+transitivity(g, type="local") 
+```
+
+```
+##      John Addo      Yaw Agyei    Daniel Baah   Peter Appiah  Abena Nkrumah 
+##      0.0000000      0.1666667      0.4000000      0.0952381      0.0000000 
+##   Adjoa Arthur  Sarah Nkrumah   Peter Ampofo Stephen Yeboah  Patricia Addo 
+##      0.0000000      0.1000000      0.0000000      0.0000000      0.0000000 
+##    Abena Ayisi   Kwame Gyamfi    Nana Ankrah      Yaa Agyei Michael Ankrah 
+##      0.3333333      0.2000000      0.1666667            NaN      0.0000000 
+##   Gifty Ampofo     Kofi Adjei    Philip Osei    Grace Agyei    Nana Asante 
+##      0.0000000      0.2857143      0.1071429      0.1666667      0.1000000 
+##    Kwesi Adjei  Patricia Baah Stephen Ampofo     Abena Baah   Gifty Arthur 
+##      0.2000000      0.1666667      0.0000000      0.0000000      0.0000000 
+## Akosua Nkrumah  Kwame Nkansah    Adjoa Sarfo   Abena Tetteh Dorothy Arthur 
+##      0.3000000      0.1904762      0.1666667      0.2000000      0.3333333
+```
+
+]
+
+---
+# Network Visualisation (NV)
+&lt;div style="font-size: 24px;"&gt;
+
+--
+
+- .my-coral[**Principles of Effective Network Visualisation**]
+
+&lt;div style="font-size: 20px;"&gt;
+
+  - A clear visualisation reveals structure without unnecessary clutter.
+  
+  - Key principles include 
+  
+    - Layout - positioning nodes to reflect meaningful relationships 
+    
+    - Intuitiveness using colour/size to represent attributes or groupings and minimise overlap of nodes/edges
+
+&lt;div style="font-size: 24px;"&gt;    
+- For example, avoiding node overlaps and excessive edge crossings improves readability
+
+- Use color or shape to distinguish node groups or central nodes, and adjust label visibility (show labels for important nodes only) to prevent visual overload. 
+
+- In practice, interactive filtering or aggregation (e.g. grouping nodes into communities) can help manage “hairball” plots when dealing with large networks.
+
+---
+# NV - Graph Layout Algorithms (GLA)
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+* GLA is a computational method for automatically arranging the nodes and edges of a graph in a visual space, typically 2D or 3D, to create a clear and informative representation. 
+
+--
+
+* They transform a graph's abstract structure into a visually understandable representation, often by positioning nodes and drawing edges to minimize clutter and maximize clarity. 
+
+--
+
+- Algorithms often consider aesthetic criteria like minimizing edge crossings, balancing node distribution, and maintaining symmetry to enhance readability. 
+
+
+--
+
+- Various approaches exist, including force-directed algorithms (which simulate physical forces between nodes), tree-based layouts, and circular layouts.  
+
+
+---
+# Force-Directed Algorithms
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+
+- A class of algorithms used to draw graphs, particularly useful when no other structural information is available
+
+
+--
+
+- They simulate a physical system where nodes are treated as objects that repel each other and edges act as springs that attract connected nodes.
+
+- With this algorithm it produces aesthetic layout that is such that:
+
+&lt;div style="font-size: 22px;"&gt;
+  
+  &gt;&gt; Connected nodes lies reasonably close together 
+  
+  &gt;&gt; unconnected or weakly connected nodes are pushed apart 
+  
+  &gt;&gt; The overall edge lengths are relatively uniform,
+  
+  &gt;&gt; Clusters or communities become visually distinct.
+
+
+
+
+---
+# Force-Directed Algorithms
+&lt;div style="font-size: 30px;"&gt;
+
+### Common Implementations and Variations
+
+- Several well-known algorithms are based on this force-directed approach, with variations in how the forces are calculated and how the system's energy is minimised. 
+
+
+--
+
+- .my-coral[Fruchterman-Reingold Algorithm] is one of the most popular force-directed algorithms. It uses a simple model of attractive forces between adjacent nodes and repulsive forces between all nodes.
+
+
+--
+
+- The .my-coral[Kamada-Kawai Algorith] attempts to position the nodes such that the geometric distance between them in the drawing is proportional to the graph-theoretic distance (the length of the shortest path) between them.
+
+
+---
+# Tree-Based Algorithms 
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- Tree‐based (hierarchical) layout algorithms specialize in drawing graphs that have a clear tree‐structure or hierarchy, arranging nodes so that parent–child relationships are visually explicit. 
+
+--
+
+-  Tree-based algorithms arrange nodes and edges in a hierarchical or radial fashion, revealing specific structural properties of a network that might otherwise be obscured. 
+
+---
+# Tree-Based Algorithms 
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:450px; overflow-x: scroll; width:100%; "&gt;&lt;table class="table" style=""&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;"&gt; Algorithm &lt;/th&gt;
+   &lt;th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;"&gt; Description &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Reingold–Tilford (“tidy”) &lt;/td&gt;
+   &lt;td style="text-align:left;width: 12cm; "&gt; Recursively positions subtrees, centering parents over children and shifting to avoid overlaps. Efficient (O(n)) and produces compact, balanced drawings. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Radial Tree Layout &lt;/td&gt;
+   &lt;td style="text-align:left;width: 12cm; "&gt; Places the root at the center and arranges descendants on concentric circles by depth. Good for emphasizing global structure in limited space. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Sugiyama (Layered) Method &lt;/td&gt;
+   &lt;td style="text-align:left;width: 12cm; "&gt; Originally for general DAGs: assigns layers, orders nodes to minimize crossings, then routes edges in straight or orthogonal segments. Can handle “forest” structures. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; HV-Tree (H-V Layout) &lt;/td&gt;
+   &lt;td style="text-align:left;width: 12cm; "&gt; Alternates horizontal and vertical levels: e.g., vertical edges for parent–child, horizontal for between siblings. Common in org-charts. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Dendrogram (Clustering) &lt;/td&gt;
+   &lt;td style="text-align:left;width: 12cm; "&gt; Similar to Reingold–Tilford but typically draws branches at 45° or as diagonal lines, used for hierarchical clustering results. &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+
+
+---
+# Circular Layouts 
+&lt;div style="font-size: 30px;"&gt;
+
+- Circular layout is a method that positions all nodes of a network in a circle, with the connections (edges) drawn as lines or curves across the interior.
+
+
+- It imposes a fixed “ring” geometry, trading some edge‐length optimality for clarity in grouping and symmetry.
+
+---
+# Circular Layouts 
+&lt;div style="font-size: 30px;"&gt;
+
+&lt;div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:450px; overflow-x: scroll; width:100%; "&gt;&lt;table class="table" style=""&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;"&gt; Variant &lt;/th&gt;
+   &lt;th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;"&gt; Description &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Simple Circular &lt;/td&gt;
+   &lt;td style="text-align:left;width: 12cm; "&gt; All nodes equally spaced on one circle; fastest to compute, but can be cluttered if the graph is dense. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Concentric (Multi-ring) &lt;/td&gt;
+   &lt;td style="text-align:left;width: 12cm; "&gt; Nodes grouped by attribute (e.g. communities, k-shells) on multiple circles; reveals group structure. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Bipartite Circular &lt;/td&gt;
+   &lt;td style="text-align:left;width: 12cm; "&gt; Two circles—one for each partition in a bipartite network; makes cross-group ties easy to spot. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Chord Diagram &lt;/td&gt;
+   &lt;td style="text-align:left;width: 12cm; "&gt; A circular layout where edges are arcs along the circle’s circumference, commonly used in genomics. &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+
+
+
+
+---
+# Managing Large-Scale NV
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- Visualising very large networks (thousands of nodes/edges) poses challenges. It’s crucial to avoid an undecipherable hairball.
+
+--
+
+-  Effective visualisation techniques, such as graph hierarchies, collapsing, and filtering, help navigate complex structures and reduce visual clutter.
+
+--
+
+- Techniques include filtering to focus on a relevant sub-network, or aggregating nodes (e.g. collapsing a community into a meta-node).
+
+--
+
+- One of the means of managing NV is the use of .my-coral[**clustering/coarsening**] 
+
+  - Aggregate related nodes into “meta-nodes” to shrink graph size before layout; multi-level approaches coarsen the graph, compute a layout at the coarse level, then refine
+
+
+---
+# Key Challenges
+&lt;div style="font-size: 28px;"&gt;
+
+--
+
+- .my-coral[***Visual Scalability (The "Hairball Problem")***]: Too many nodes and edges lead to an incomprehensible tangle.
+
+--
+
+- .my-coral[***Computational Scalability***]: Laying out, rendering, and interacting with millions or billions of elements is computationally expensive.
+
+
+--
+
+- .my-coral[***Dynamic Graphs***]: Networks are constantly changing, adding another layer of complexity for visualization.
+
+--
+
+- .my-coral[***Uncertainty &amp; Imperfection***]: Real-world data is often noisy, incomplete, or approximate.
+
+
+---
+# Fundamental Approaches to Scalability
+&lt;div style="font-size: 28px;"&gt;
+
+--
+- Managing large-scale network visualization often involves a combination of techniques applied at different stages of the visualization pipeline: .my-coral[data processing],.my-coral[ visual representation], and .my-coral[user interaction]
+
+
+--
+
+### Algorithmic Pre-processing: Taming the Data
+
+- Before rendering, we need to reduce the complexity of the graph while preserving its essential structure and features.
+
+&lt;div style="font-size: 20px;"&gt;
+  &gt;&gt; **Filtering:** Removing less relevant nodes or edges based on criteria (e.g., degree, weight, time).
+  
+  &gt;&gt; **Aggregation/Clustering:** Grouping similar nodes into meta-nodes or clusters. Techniques include 
+  
+&lt;div style="font-size: 15px;"&gt;
+  - Clustering Algorithms: Modularity-based clustering (e.g., Louvain method), K-means, Spectral Clustering, Markov Cluster Algorithm (MCL).
+  - Graph Decomposition: Identifying connected components, biconnected components (BCCs) to simplify the structure.
+
+
+---
+# Fundamental Approaches to Scalability
+&lt;div style="font-size: 28px;"&gt;
+
+### Algorithmic Pre-processing: Taming the Data
+&lt;div style="font-size: 20px;"&gt;
+
+&lt;br&gt; 
+
+- **Graph Summarization:** Creating a compact representation that captures the gist of the network.
+&lt;div style="font-size: 22px;"&gt;
+   - VoG (Visualization-oriented Graph Summarization): Identifies and summarizes common graph structures like cliques, stars, chains, and bipartite cores.
+  
+   - Dynamic Graph Summarization (TIMECRUNCH): Techniques for summarizing evolving networks over time.
+
+--
+&lt;br&gt;
+
+&lt;div style="font-size: 28px;"&gt;
+
+- **Sampling:** Selecting a representative subset of the network. While useful for initial exploration, it can miss rare but important features.
+
+
+---
+
+# Fundamental Approaches to Scalability
+&lt;div style="font-size: 26px;"&gt;
+
+### Scalable Layout Algorithms
+
+--
+
+- Traditional force-directed layouts quickly become computationally intractable for large graphs. Scalable approaches use optimizations or hierarchical strategies.
+
+--
+
+- Force-Directed Layouts with Optimizations:
+
+&lt;div style="font-size: 20px;"&gt;
+  - ***Barnes-Hut Algorithm:*** Approximates forces between distant nodes, reducing computational complexity from `\(O(N^2)\)` to `\(O(N \ log \ N)\)`
+  
+  - Multi-level Approaches (Coarsening-Prolongation-Refinement)
+  &lt;div style="font-size: 15px;"&gt;
+    1. ***Coarsening:*** Create a smaller, coarser graph by collapsing clusters or highly connected components.
+    2. ***Layout on Coarser Graph:*** Compute a layout for the simplified graph.
+    3. ***Prolongation:*** Expand the layout back to the original graph, placing collapsed nodes within their cluster's area.
+    4. ***Refinement:*** Apply a local force-directed pass to fine-tune node positions. This helps avoid local minima and improves layout quality.
+
+---
+
+# Fundamental Approaches to Scalability
+&lt;div style="font-size: 26px;"&gt;
+
+###  Visual Representation &amp; Rendering
+
+--
+
+- Level of Detail (LOD): Adjusting the visual complexity of elements based on zoom level or importance.
+
+&lt;div style="font-size: 20px;"&gt;
+
+  - Node Abstraction: Showing simple shapes or clusters at zoomed-out views; detailed information (labels, attributes) only at zoomed-in views.
+  
+  - Edge Bundling/Aggregation: Drawing multiple edges as single curves to reduce clutter, especially in dense areas.
+
+&lt;div style="font-size: 26px;"&gt;
+
+- Efficient Rendering Engines: Utilizing GPU acceleration and optimized drawing techniques for large numbers of graphical primitives.
+
+
+---
+
+# Fundamental Approaches to Scalability
+&lt;div style="font-size: 26px;"&gt;
+
+### Interactive Visualization for Big Data
+
+- Interaction is crucial for exploring large networks, but it must be responsive. This requires intelligent data management and rendering strategies.
+
+---
+# Community Detection and Clustering 
+Theoretical Foundations
+
+--
+
+
+
+- A network possesses community structure when its nodes can be grouped into sets that exhibit dense internal connections while maintaining sparser links with the rest of the network.
+
+&lt;br&gt;
+--
+&lt;br&gt;
+- ***.my-coral[Natural Divisions]***: This implies a natural division into subgroups, or "communities," where individuals within a community are highly interconnected, and connections between different communities are comparatively infrequent.
+
+
+--
+&lt;br&gt;
+
+- Community detection helps to uncover cohesive subgroups which tend to reveals modular organization, functional relationships, and emergent behaviors in complex systems.
+
+
+---
+# Theoretical Foundations
+&lt;div style="font-size: 26px;"&gt;
+--
+
+- Modularity (Q) is a quality function that measures the strength of a network's division into its constituent modules or communities.
+&lt;div style="font-size: 20px;"&gt;
+  - High Modularity: Networks exhibiting high modularity have significantly denser connections within modules than between them.
+  
+  - Optimization Objective: Maximizing modularity has become a highly effective and widely adopted approach for discerning community structure.
+
+--
+&lt;div style="font-size: 26px;"&gt;
+- Network Dynamics &amp; Homophily
+
+&lt;div style="font-size: 20px;"&gt;
+
+  - Two-Way Relationship: Network structure profoundly influences dynamic processes (e.g., diffusion), and conversely, observations of these dynamics can reveal structural features like modularity.
+  
+  - Nearly-Decomposable Systems: Herbert Simon's concept suggests modular systems adapt and evolve faster, ensuring robustness and resilience.
+  
+  - Homophily: The sociological principle of homophily (tendency to associate with similar others) frequently leads to the spontaneous formation of tightly knit communities.   
+
+
+---
+
+## Core Algorithms: Modularity Optimization
+
+**Louvain Algorithm:** A hierarchical method known for efficiency in large networks.
+  - .my-coral[Local Move (Phase I)]: each node is initially its own community; then, nodes are repeatedly moved to neighbouring communities if the move increases modularity.
+  - In Phase 2 (.my-coral[**Aggregation**]), each community is collapsed into a “super-node,” producing a smaller network.
+
+- **Issue:** Can yield "arbitrarily badly connected communities," even disconnected ones; prone to the "resolution limit problem" (merges smaller communities); may struggle with overlapping communities.
+
+**Leiden Algorithm:** Developed to address Louvain's shortcomings, guaranteeing connected communities and uncovering higher quality partitions.
+
+**Girvan–Newman Algorithm:** A divisive approach based on iterative removal of edges with high betweenness centrality.
+
+- **Issue:** Characterized by higher computational complexity, making it suitable for small to medium-sized networks.
+
+---
+
+## Core Algorithms: Label Propagation (LPA)
+
+**Mechanism:** Each node is assigned a unique label, then iteratively adopts the majority label of its neighbors until convergence.
+
+- **Strengths:** Simple, computationally efficient, and has linear time complexity, making it suitable for large networks.
+
+- **Issue:** Instability is a significant limitation. Random initialization and tie-breaking can lead to highly variable results, with different community partitions on repeated runs. Variants like LPAm and MILPA aim to mitigate this.
+
+---
+
+##  Core Algorithms: Other Approaches
+
+**Infomap Algorithm:** Leverages information theory and random walks to minimize the description length of a random walker's path, identifying communities where information flow is concentrated. Generally stable and robust.
+
+**Walktrap Algorithm:** Another random walk-based method, assuming walkers get "trapped" within densely connected community regions.
+
+**Diversity &amp; Context:** The variety of algorithms, each with unique strengths and limitations, underscores that there is no single "best" algorithm. The optimal choice is always context-dependent.
+
+---
+
+##  Clustering vs. Community Detection: A Key Distinction
+
+**Traditional Clustering:** Groups objects solely based on their similarity in attributes. Objects within a cluster are highly similar, dissimilar from others.
+
+**Social Network Clustering:** Groups objects (nodes) into classes not only based on attributes but, more importantly, on their links or relationships.
+
+&gt; **The Fundamental Challenge:** Effectively partitioning objects based on intricate interconnections, where the structure of connections is as, or more, significant than individual characteristics. Standard clustering algorithms are often unsuitable.
+
+---
+
+## Clustering Techniques: Spectral Clustering
+
+**Principle:** Transforms data into a graph, where similarity between data points is represented by weighted edges. It then partitions this graph by utilizing the eigenvectors and eigenvalues of its Laplacian matrix.
+
+**Objective:** To partition the graph into sets of vertices where internal edges have high weights and external edges have low weights.
+
+- **Strengths:** Mathematically rigorous and capable of identifying clusters of arbitrary shapes.
+
+- **Issue:** Its primary limitation is computational expense. The core step of computing eigenvectors typically has an O(n³) runtime, making it computationally prohibitive for very large datasets.
+
+---
+
+## Clustering Techniques: Hierarchical Clustering
+
+**Approach:** Constructs a nested sequence of clusters, forming a hierarchy often visualized as a dendrogram.
+
+
+- **Agglomerative (Bottom-Up):** Starts with each data point as a cluster, iteratively merging the closest clusters.
+
+- **Divisive (Top-Down):** Starts with all data points in one cluster, recursively splitting the "poorest-fit" cluster.
+
+- **Strengths:** Provides a full hierarchy of partitions, beneficial for visualization (e.g., Hierarchical Edge Bundles).
+
+- **Issue:** Early methods faced challenges with scalability and struggled to adapt to the dynamic nature of modern large-scale networks.
+
+---
+
+##  Clustering Techniques: K-Means Clustering
+
+**Principle:** An unsupervised algorithm that groups unlabeled datasets into a pre-specified number of k clusters by minimizing the sum of squared distances to centroids.
+
+**Adaptation for Networks:**
+
+- **Via Similarity Matrices:** Network data is transformed into a similarity matrix (e.g., using Cohen's κ), then K-Means is applied.
+
+- **Via Network Embeddings:** K-Means is applied to lower-dimensional vector representations of nodes that capture structural properties.
+
+- **Issues:** Requires pre-specifying the number of clusters (k); sensitive to the initial placement of centroids (often converging to local minima); and inherently assumes convex-shaped clusters.
+
+---
+
+##  Major Challenges in Community Detection
+
+**The "Complexity Cascade":** The analysis of social networks is fraught with interconnected complexities, where addressing one issue may reveal or exacerbate another.
+
+**Key Challenges Include:**
+
+- Scalability for Large-Scale Networks
+
+- Handling Dynamic and Evolving Networks
+
+- Detecting Overlapping Communities
+
+- Addressing Noise and Incomplete Data
+
+- Computational Complexity &amp; Parameter Tuning Difficulties
+
+---
+
+# Challenges
+### Scalability for Large-Scale Networks
+
+**The Problem:** Modern social networks frequently comprise millions of nodes and billions of edges.
+
+
+- **Impact:** Many existing community detection methods are inefficient or struggle to scale effectively to networks of this magnitude, often requiring days or longer to produce results.
+
+
+- **Examples:** Spectral clustering (O(n³) runtime) and the Girvan–Newman algorithm are computationally prohibitive for very large datasets.
+
+
+- **The Need:** Developing highly scalable algorithms is a critical area of ongoing development.
+
+---
+#  Challenges 
+
+### Handling Dynamic &amp; Evolving Networks
+
+**The Problem:** Social networks are inherently dynamic; new connections form, existing ties dissolve, and communities evolve over time.
+
+- **Impact:** Traditional static community discovery methods are generally unsuitable as they do not account for relationships and changes across multiple temporal snapshots.
+
+
+- **Difficulties:** This dynamism presents significant hurdles due to difficulties in parameter tuning, high time complexity, and a tendency for detection accuracy to decrease as the number of time slices increases.
+
+
+- **Further Complications:** The specific order in which node and edge additions or deletions are processed can impact detection results and efficiency.
+
+---
+
+#  Challenges
+
+### Detecting Overlapping Communities
+
+**The Problem:** A common characteristic of real-world social networks is that individuals often belong to multiple groups simultaneously (e.g., family, co-workers, sports club).
+
+- **Impact:** Many traditional community detection algorithms are designed to find disjoint communities, where each node is assigned to only one group, making them inefficient at capturing nuanced overlaps.
+
+- **Complexity:** The problem of detecting overlapping communities is known to be NP-hard, meaning it becomes computationally intractable for large networks.
+
+
+- **Consequence:** This typically entails higher computational costs and time overhead compared to disjoint community detection.
+
+---
+
+# Challenges 
+
+### Addressing Noise &amp; Incomplete Data
+
+**The Problem:** Real-world network data is rarely pristine; it is often noisy, incomplete, or contains outliers.
+
+- **Impact:** These imperfections demand that community detection methods are robust, capable of delivering reliable results even under varying data quality conditions. For instance, outliers can drastically affect intra-cluster distances, skewing evaluation metrics like the Dunn Index.
+
+- **The Need:** Developing algorithms that are resilient to such data imperfections is crucial for ensuring the practical utility and trustworthiness of community detection outcomes.
+
+---
+
+#  Challenges 
+### Computational Complexity &amp; Parameter Tuning Difficulties
+
+**Computational Burden:** As noted, many community detection algorithms are inherently computationally intensive.
+
+- **Parameter Tuning Difficulty:** Algorithms often require the specification of various parameters (e.g., the number of clusters k in K-means, or the resolution parameter gamma in modularity optimization).
+
+- **Impact:** The choice of these parameters can significantly impact the resulting community structure, and finding optimal values often requires extensive experimentation or domain expertise, which can be time-consuming and subjective.
+
+- **Trade-off:** Algorithms prioritizing simplicity and speed often compromise on accuracy or consistency, while those aiming for higher accuracy tend to be more computationally demanding.
+
+
+  
+---
+
+# Limitations of Static Network Analysis
+
+&lt;div style="font-size: 28px;"&gt;
+
+--
+
+- Traditional SNA uses static network representations, assuming a fixed structure.
+
+--
+
+- Conventional centrality measures (degree, betweenness, closeness) are based on this static assumption.
+
+--
+
+- This limits the ability to capture the fluid nature of social networks, where nodes and edges change over time.
+
+--
+
+- Acquiring dynamic datasets has historically been challenging.
+
+--
+
+- Static abstractions can lead to incomplete or misleading inferences when dynamics are at play.
+
+---
+
+# Introduction to Dynamic Network Analysis (DNA) &amp; Temporal Networks
+&lt;div style="font-size: 28px;"&gt;
+--
+
+- Dynamic Network Analysis (DNA): An interdisciplinary field combining SNA, link analysis, social simulation, and multi-agent systems.
+
+--
+
+- Expands analysis beyond social connections to include diverse entity classes (organizations, knowledge, tasks, locations, beliefs) and their transformation over time.
+
+--
+
+- Temporal Networks: Represent network data explicitly incorporating temporal information.
+
+--
+
+- Capture interactions as events with specific timestamps, preserving ordering, duration, and precise timing.
+
+---
+
+# The Critical Role of Time
+&lt;div style="font-size: 28px;"&gt;
+
+--
+
+- Explicitly integrating time captures the intrinsically dynamic character of social interactions.
+
+--
+
+- Reveals patterns and trends obscured in static snapshots.
+
+--
+
+- Enables identification of emerging trends, propagation of influence, and mechanisms of network formation/dissolution.
+
+--
+---
+
+# The Critical Role of Time
+&lt;div style="font-size: 28px;"&gt;
+
+--
+
+- Precise order, duration, and timing of events are critical for many network phenomena.
+
+--
+
+- Real-world networks inherently possess a temporal component.
+
+--
+
+- Example: Social networks evolve through interactions, where the sequence and timing of connections matter.
+
+--
+- Underlying Principle: Interdependence and resource constraints (e.g., time, attention) mean strengthening one relationship may impact others.
+
+---
+
+# Foundational Concepts: Types of Network Dynamics
+&lt;div style="font-size: 30px;"&gt;
+
+--
+- Network Dynamics: Changes in network structure (topology) and flow of resources/information (flow dynamics).
+
+--
+
+- Topological Dynamics: Alterations in network structure (e.g., rewiring, appearance/disappearance of nodes/edges).
+
+- Example: Evolution of social networks, emergence of new communities.
+
+- Example: Evolutionary shifts in pollination networks.
+
+---
+
+# Foundational Concepts: Types of Network Dynamics
+&lt;div style="font-size: 30px;"&gt;
+
+--
+
+- Flow Dynamics: Propagation of resources, information, disease across network vertices.
+
+--
+
+- Example: Biomass exchange in food webs, disease transmission.
+
+--
+
+- Coupling and Feedback: Topology influences flow, and flow can induce topological changes.
+
+--
+
+- Example: Disease contraction (flow) altering social interactions (topology).
+
+--
+
+- Networks exhibiting strong coupling are termed 'adaptive' or 'co-evolutionary'.
+
+---
+
+# Types of Network Dynamics: Topology vs. Flow
+&lt;div style="font-size: 28px;"&gt;
+
+**Characteristic** | **Topological Dynamics** | **Flow Dynamics**
+--- | --- | ---
+Definition | How network structure changes (edges, nodes, weights) | How resources/information propagate on a given structure
+Examples | Rewiring, node/edge appearance/disappearance | Disease spread, information diffusion, resource exchange
+Key Focus | Network structure evolution | Processes on the network
+Relationship | Can be coupled, leading to adaptive/co-evolutionary systems | 
+
+---
+
+# Temporal Network Representations
+&lt;div style="font-size: 28px;"&gt;
+
+- Time-Ordered Networks: Represent discrete interactions at specific times, preserving ordering, duration, and precise timing.
+
+- Modeled as directed acyclic graphs; 'temporary vertices' for start/stop times.
+
+- Useful for flow dynamics, shortest-time paths, and novel null modeling.
+
+- Time-Aggregated Networks: Group interactions within selected time windows, simplifying data into static networks.
+
+- Useful for studying topological dynamics by redefining statistics as functions of time window.
+
+- Critical to select appropriate time window size, as it impacts conclusions.
+
+---
+
+# Meta-Networks
+&lt;div style="font-size: 28px;"&gt;
+
+--
+
+- DNA extends analysis to "meta-networks" – multi-mode, multi-link, multi-level networks.
+
+--
+
+- Multi-mode: Many types of nodes (people, organizations, tasks, resources, knowledge, events, locations, beliefs).
+
+--
+
+- Multi-link: Multiple types of relationships (friendship, advice, communication, collaboration).
+
+--
+
+- Multi-level: Nodes can be members of other nodes (individuals in organizations).
+
+--
+
+- Common modes often reflect journalistic questions: who, what, when, where, why, how.
+
+--
+
+- Example: PCANS (People, Tasks, Resources) formulation.
+
+---
+
+# Key Measures: Temporal Centrality
+&lt;div style="font-size: 25px;"&gt;
+
+--
+
+- Centrality measures quantify a node's importance in a network, traditionally based on static structures.
+
+--
+
+- Temporal centrality measures account for the dynamic nature of networks, where nodes and edges appear/disappear.
+
+- Temporal centrality measures extend traditional definitions to capture the influence of nodes over time.
+
+--
+
+- They consider the timing of interactions, allowing for a more accurate assessment of influence and connectivity.
+
+--
+
+- Provides a nuanced understanding of how influence shifts over time.
+
+- Temporal Degree Centrality: Total edges incident on a node over a time period.
+
+- Temporal Betweenness Centrality: Proportion of shortest paths passing through a node at a given time.
+
+
+
+---
+
+# Comparison of Traditional vs. Temporal Centrality Measures
+
+**Centrality Measure** | **Traditional (Static) Definition** | **Temporal Definition** | **Key Difference**
+--- | --- | --- | ---
+Degree Centrality | Measures number of edges incident on a node | ∑ₜ₌₁ᵀ kᵢ(t) | Assumes fixed network structure; Accounts for dynamic nature
+Betweenness Centrality | Measures proportion of shortest paths passing through a node | ∑ₜ₌₁ᵀ ∑_{s≠i≠t} σₛₜ(t)/σₛₜ(i,t) |
+Closeness Centrality | Measures average shortest path distance from a node to all other nodes | ∑ₜ₌₁ᵀ ∑_{j≠i} 1/dᵢⱼ(t) |
+
+---
+
+# Temporal Connectivity and Dynamic Network Structures
+&lt;div style="font-size: 28px;"&gt;
+
+- Temporal Connectivity: Analyzing how connections, walks, and paths evolve over time.
+
+- Time-ordered networks help determine shortest-time or shortest-unique-vertices paths.
+
+- Temporal Communities and Cores: Detecting groups of nodes that interact frequently over time ("temporal communities"), identifying dense substructures that persist or change ("temporal cores").
+
+- Temporal Patterns and Motifs: Identifying recurring structural patterns ("motifs") to reveal underlying mechanisms or roles.
+
+---
+
+# Models for Dynamic and Temporal Networks
+&lt;div style="font-size: 28px;"&gt;
+
+- Network Generative Models: Create synthetic graphs resembling real-world networks, crucial for benchmarking and addressing data scarcity.
+
+- Statistical Models:
+  - Exponential Random Graph Models (ERGM): Decompose structural properties into local interaction rules.
+  - Stochastic Actor-Based Models (SAOM): Predict future network states and identify causal linkages in time-aggregated networks.
+
+---
+
+# Opinion Dynamics Models
+&lt;div style="font-size: 28px;"&gt;
+
+- French-DeGroot and Abelson Models: Model opinion updates based on weighted averages of neighbors' opinions, exploring conditions for consensus.
+
+- Hegselmann-Krause (HK) Model: Based on homophily; agents interact with those whose opinions are within a confidence bound.
+
+- Altafini’s Model: Uses signed graphs to integrate "balance theory"; can lead to polarization or convergence to zero.
+
+---
+
+# Randomized Gossip-based Models and Adaptive Networks
+&lt;div style="font-size: 28px;"&gt;
+
+- Randomized Gossip-based Models: Focus on distributed consensus algorithms where agents interact asynchronously.
+
+- Adaptive and Co-evolutionary Networks: Network structure changes in response to processes on it, and vice-versa, creating a cycle of mutual influence.
+
+---
+
+# Overview of Key Models for Dynamic and Temporal Networks
+
+**Model Category** | **Purpose/Focus** | **Key Characteristics**
+--- | --- | ---
+Network Generative Models | Generating synthetic data, benchmarking | Bridge data gap, test algorithms
+Statistical Models (ERGM, SAOM) | Modeling network structure/evolution, hypothesis testing, prediction | Decompose structural properties, statistical inference
+Opinion Dynamics | Modeling opinion/state evolution, consensus/polarization | Time-varying graphs, bounded confidence, signed graphs
+Randomized Gossip-based Models | Distributed consensus algorithms | Asynchronous updates, probabilistic interactions
+
+---
+
+# Analysis Techniques: Analyzing Network Evolution
+&lt;div style="font-size: 28px;"&gt;
+
+- Event Detection and Structural Prediction: Identifying significant events and predicting future structures.
+
+- Dynamic Visualization: Animation, 3D matrix cubes, Massive Sequence View (MSV).
+
+- Impact of Data Resolution: Granularity influences intervention evaluation.
+
+- Impact of Graph Structure: Connectivity and density affect inference methods.
+
+---
+
+# Analysis Techniques: Diffusion, Hypothesis Testing &amp; Applications
+&lt;div style="font-size: 28px;"&gt;
+
+- Diffusion and Spreading Processes: Modeling propagation of information, influence, or diseases.
+
+- Hypothesis Testing with Dynamic Data: Time-ordered networks enable novel null modeling; statistical models (SAOM, ERGM) for testing social forces.
+
+- Real-world Applications: Social interactions, biological systems, organizational dynamics, infectious diseases, web &amp; information systems.
+
+---
+
+# Software Tools for Dynamic Network Analysis
+&lt;div style="font-size: 28px;"&gt;
+
+- ORA: Dedicated DNA software for dynamic &amp; meta-network analysis.
+
+- Gephi: Real-time visualization of dynamic networks.
+
+- Pajek: Advanced algorithms for large networks, dynamic visualization.
+
+- NetworkX: Flexible Python library, integrates with ecosystem.
+
+- D3.js: Interactive web visualizations with real-time updates.
+
+- R Packages: 'timeordered', 'statnet', 'RSiena'.
+
+---
+
+# Prominent Software Tools for Dynamic Network Analysis
+
+**Tool Name** | **Type** | **Key Features/Strengths**
+--- | --- | ---
+ORA | Dedicated DNA Software | Handles dynamic &amp; meta-networks
+Gephi | Visualization/Exploration | User-friendly, real-time
+Pajek | Large Network Analysis | Advanced algorithms, dynamic visualization
+NetworkX | Python Library | Flexible, programmatic
+D3.js | JavaScript Library | Interactive web, real-time data
+'timeordered' (R) | R Package | Implements time-ordered analyses
+'statnet'/'RSiena' (R) | R Package | Longitudinal behavior, ERGM/SAOM
+
+---
+
+# Challenges and Future Directions
+&lt;div style="font-size: 28px;"&gt;
+
+- Data Collection &amp; Availability: Difficulty in acquiring complete, accurate temporal datasets.
+
+- Computational Complexity: Challenging analysis of large dynamic networks.
+
+- Limitations in Prediction: Difficulty in predicting future network structures under non-steady-state conditions.
+
+- Need for Advanced Inferential Tools: Statistical tools for dynamic analyses.
+
+- Addressing Multi-Scale Dynamics &amp; Feedback Loops: Capturing adaptive system influences.
+
+---
+
+# The Imperative of Interdisciplinary Collaboration
+&lt;div style="font-size: 28px;"&gt;
+
+- Complexity of dynamic social networks necessitates a strong interdisciplinary approach.
+
+- Progress driven by methodologies from applied mathematics, physics, computer science, social sciences, and biology.
+
+- Collaboration among systems/control theorists, sociologists, and data scientists is crucial.
+
+---
+
+# Conclusion: Embracing the Dynamic Nature of Social Systems
+&lt;div style="font-size: 28px;"&gt;
+
+- SNA has evolved from static to dynamic approaches, recognizing social systems as continuously evolving.
+
+- DNA and temporal networks capture fluidity, extending analysis to multi-modal meta-networks.
+
+- Specialized measures (temporal centrality) and models (ERGM, SAOM, opinion dynamics) enable rigorous hypothesis testing and prediction.
+
+- Despite challenges, the field offers immense potential for theoretical insights and practical applications.
+
+- Continued progress relies on robust interdisciplinary collaboration.
+  
+  
+
+## Introduction to Diffusion &amp; Contagion
+
+- Understanding Propagation: Study of how information, ideas, behaviors, and diseases spread through interconnected systems.
+
+- Information Diffusion: Core Elements
+
+- Sender: Initiates the diffusion process.
+
+- Receiver: Receives the information; number often increases significantly.
+
+- Medium: Channel of transmission (e.g., TV, social media, social ties, air).
+
+- Influence of Network Structure: Patterns of connection profoundly influence propagation dynamics, impacting interventions for rumor control or innovation adoption.
+
+---
+
+## Understanding Contagion: Biological vs. Social Contexts
+
+- Biological Origin: Contagion primarily describes rapid disease spread, often requiring close physical contact.
+
+- Expanded Utility: Models adapted to explain phenomena in diverse fields:
+
+- Financial crises
+
+- Market fluctuations
+
+- Technological innovations
+
+- Universal Applicability: Highlights the common thread of interconnectedness (network) across various domains.
+
+---
+
+## Key Distinctions: Diffusion vs. Contagion
+
+**Characteristic** | **Diffusion** | **Contagion (Biological/Simple)**
+--- | --- | ---
+Initiator | Traditional media, word of mouth, advertising, industry events | Infection
+Mechanism of Spread | Requires some direct contact (not necessarily physical); relies on social contact or influence | Requires close physical contact; dependent on physical proximity
+Role of Decision Making | Typically involved; individual makes a decision whether to adopt | Not involved; considered a random natural process
+Typical Examples | Spread of ideas, innovations, rumors, digital property | Disease spreading process
+
+- "Social Contagion" in SNA: Often used more broadly to encompass diffusion processes sustained by interdependent social relations and influence, blurring traditional lines.
+
+---
+
+## Foundational Models: The Two-Step and Multi-Step Flow Hypotheses
+
+- Two-Step Flow Model: Early model for diffusion of innovation.
+
+- First Stage: Mass media influences opinion leaders (influential individuals due to age, experience, charisma, embeddedness, homophily).
+
+- Second Stage: Opinion leaders then influence potential adopters, leveraging credibility and media communications.
+
+- Multi-Step Flow: Process can extend beyond two steps.
+
+- Enduring Relevance: Highlights the critical role of influential individuals and network structure in mediating influence, foreshadowing modern centrality and influence maximization concepts.
+
+---
+
+## Epidemiological Models: SIS Model
+
+- Susceptible-Infected-Susceptible (SIS) Model: Classic epidemiological process.
+
+- States:
+
+- Susceptible (S): Healthy, can become infected/adopt.
+
+- Infected (I): Currently infected/adopted.
+
+- Key Characteristic: Infected individuals can recover and return to being susceptible (re-infection possible).
+
+- Dynamics: Susceptible individuals become infected at a rate proportional to infected encounters; infected individuals recover at a constant rate.
+
+- Critical Parameter: Relative spreading rate, λᵢ = νᵢ/δ, determines if infection dies out or becomes endemic.
+
+---
+
+## Epidemiological Models: SIR Model
+
+- Susceptible-Infected-Recovered (SIR) Model: Foundational mathematical approach, widely adapted for economic networks.
+
+- States: Susceptible (S), Infected (I), Recovered (R): Assumed permanent immunity; cannot be re-infected.
+
+- Dynamics (Differential Equations):
+
+  - dS/dt = -βSI (Susceptible to Infected)
+
+  - dI/dt = βSI - γI (Infected changing state)
+
+  - dR/dt = γI (Infected recovering)
+
+- Parameters:
+
+- β: Contagion rate
+
+- γ: Recovery rate
+
+- Economic Applications: Crucial for analyzing systemic risks (e.g., financial crises), showing how localized disturbances can amplify across interconnected nodes.
+
+---
+
+## General Diffusion Models: Incorporating Heterogeneity
+
+- Individual States: Any individual can be in one of two states (e.g., 0 for not adopted/infected, 1 for adopted/infected), influenced by contacts.
+
+- Types: Individuals distinguished by characteristics (e.g., race, gender, age, wealth, profession) influencing susceptibility and interaction rates.
+
+- Degrees: Individuals vary in interaction rates (how many others they contact/influence).
+
+- Meeting Process: Probabilities for agents of one type to meet another (interaction matrix Π).
+
+- Infection/Adoption &amp; Recovery Process: Susceptible agents become infected at rate fᵢ,ₙ(a); infected agents recover at rate gᵢ,ₙ(a).
+
+- Encompasses: SIS Diffusion, Best Response Dynamics (Relative Threshold Diffusion), Imitation Diffusion.
+
+---
+
+## The Role of Homophily in Facilitating Diffusion
+
+- Definition: Tendency of agents to associate with others similar to themselves.
+
+- Facilitates Diffusion: Can enhance spread from a small initial seed of adopters/infected agents.
+
+- Mechanism: Higher homophily allows diffusion to gain a "toehold" and start within a predisposed group, generating critical mass for wider spread.
+
+- Nuanced Role: While heterophilous ties may reach distant parts, homophilous ties are vital for initiating and sustaining adoption within a group, especially for behaviors requiring social reinforcement.
+
+---
+
+## Complex Contagions and Social Reinforcement
+
+- Core Concept: An individual requires multiple sources of exposure to an idea, innovation, or behavior before adoption.
+
+- Contrast with Simple Contagions: Single contact often sufficient for simple contagions (e.g., diseases, basic information).
+
+- Non-Linearity: Spread characterized by a non-linear function of affected neighbors, driven by sociological/psychological factors like social reinforcement and peer influence.
+
+- Shift from Exposure to Reinforcement: Not just about being exposed, but being convinced or enabled by multiple exposures.
+
+---
+
+## Properties Driving Complex Contagion
+
+- Coordination: Innovations become valuable when a critical mass adopts them (e.g., social technologies, collective action).
+
+- Credibility: Information lacks credibility until confirmed by multiple contacts.
+
+- Legitimacy: Participation in high-risk movements or new behaviors increases when trusted contacts participate, reducing perceived risk.
+
+- Emotional Contagion: Expressive impulses amplified in concentrated gatherings.
+
+---
+
+## Network Structure and Complex Contagions
+
+- Clustered vs. Random Networks:
+
+  - Traditional View: Complex contagions spread better on clustered networks (redundant ties for reinforcement); simple contagions spread better on random networks (minimize redundancies, maximize reach).
+
+  - Recent Research: In most cases, random networks spread behavior as far or farther than clustered networks, even with social reinforcement.
+
+- Fundamental Trade-off:
+
+  - Random ties: Enhance reach.
+
+  - Clustered ties: Enhance social reinforcement.
+
+- Optimal network type depends on the precise strength of these effects.
+
+---
+
+## The Strength of Weak Ties vs. Wide Bridges
+
+- Simple Contagions:
+
+  - Weak ties: Crucial for bridging long social distances.
+
+  - "Narrow bridge": Single weak tie allows simple contagion to jump across network.
+
+- Complex Contagions:
+
+  - Single link insufficient: Requires social reinforcement from multiple contacts.
+
+  - "Wide bridge": Effective bridge must be composed of multiple ties.
+
+- Counter-intuitive Effect: Adding more long-distance (weak) ties can hinder or stop complex contagions, as a single signal lacks reinforcement.
+
+---
+
+## Threshold Models of Social Diffusion: Granovetter's Linear Threshold Model
+
+- Core Mechanism: Individuals adopt a behavior when a sufficient proportion of their social contacts or the broader system have adopted.
+
+- Individual Thresholds: Each individual has a unique minimum proportion of adopters required for their own adoption.
+
+- Low thresholds: Early adopters (higher risk tolerance).
+
+- High thresholds: Reluctant adopters (wait for majority).
+
+- S-shaped Adoption Curve: Heterogeneity in thresholds contributes to this characteristic curve.
+
+- Applications: Explains diffusion of misinformation, health behaviors, technological innovations, and success/failure of collective action.
+
+---
+
+## Bi-Threshold Models: Explaining Adoption and Disadoption Dynamics
+
+- Limitation of Linear Models: Do not explain behavioral decline or "busts" after adoption booms.
+
+- Bi-Threshold Model: Extends linear threshold by introducing an upper threshold.
+
+- Individuals adopt when enough contacts do (lower threshold).
+
+- Individuals abandon when too many close contacts exhibit the behavior (upper threshold).
+
+- Captures: Behavior losing appeal or distinctiveness at saturation.
+
+- Empirical Support: Significantly outperforms linear models in predicting behavioral decline (e.g., social media engagement).
+
+---
+
+## Advanced Topics: Higher-Order Networks
+
+- Beyond Pairwise Interactions: Traditional models assume propagation limited to two individuals (links/edges).
+
+- Challenge: Many social phenomena involve group interactions (one-to-many or many-to-many).
+
+- New Models:
+
+  - Hypergraphs: Hyperedge connects an arbitrary number of nodes, representing group interaction.
+
+  - Simplicial Complexes: Social system described by simplices (sets of vertices representing group interactions of different sizes).
+
+  - 0-simplex: node
+
+  - 1-simplex: link
+
+  - 2-simplex: "full" triangle (group of three)
+
+- Suitability: Simplicial representation describes coexistence of pairwise and higher-order interactions.
+
+---
+
+## Modeling Contagion on Higher-Order Structures
+
+- Simplicial Contagion Model (SCM): Each node has a binary state (susceptible/infectious).
+
+- Control Parameters (β rates): Probability per unit time for susceptible node to become infected, varying by size and dimension of group interaction:
+
+  - β1: Standard infection from direct link (1-simplex).
+
+  - β2 (β∆): Infection from "full" triangle (2-simplex) with two other infectious nodes.
+
+  - β3 (β🕀): Infection from group of four (3-simplex) with three other infectious nodes.
+
+- Quantifies Reinforcement: Provides a framework to explicitly model non-linear adoption probabilities characteristic of complex contagions.
+
+---
+
+## The Role of Higher-Order Components in Global Contagion Spread
+
+- Higher-Order Component (HOC): Analogous to the giant component in traditional networks.
+
+- Giant HOC Requirement: Required for higher-order contagion to invade globally from a single seed.
+
+- Acts as structural backbone and primary channel.
+
+- Without it, higher-order contagion may fail to spread from a single seed.
+
+- Ubiquitous: Giant HOC is found in real-world hypergraphs across various fields.
+
+- Practical Importance: Crucial for understanding spread of diseases, knowledge, and opinions in complex systems.
+
+---
+
+## Emergent Phenomena: Discontinuous Transitions and Bistability
+
+- Novel Phenomena: Modeling contagion on higher-order networks (SCMs) reveals complex emergent behaviors not seen in pairwise models.
+
+- Discontinuous Transitions: Abrupt, non-linear shifts in system state induced by higher-order interactions.
+
+- Bistable Region: Coexistence of "healthy" (no infection) and "endemic" (infection persists) states.
+
+- Final state depends on initial density of infectious nodes.
+
+- Explains Critical Masses: A critical mass of initial infectious nodes is necessary to "tip" the system into an endemic state.
+
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script src="macros.js"></script>
+<script>var slideshow = remark.create({
+  "highlightStyle": "solarized-light",
+  "highlightLanguage": ["r", "css", "yaml"],
+  "highlightLines": true,
+  "countIncrementalSlides": true,
+  "ratio": "16:9",
+  "slideNumberFormat": "<div class=\"progress-bar-container\">\n  <div class=\"progress-bar\" style=\"width: calc(%current% / %total% * 100%);\">\n  </div>\n</div>\n"
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
